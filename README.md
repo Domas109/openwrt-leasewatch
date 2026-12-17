@@ -159,7 +159,6 @@ Clean stop: the service logs `stopping` and removes the state file:
 ## What went wrong
 
 - The lab LAN interface got `192.168.56.2/32` because the netmask was not set, so `scp` from Windows timed out. Setting `network.lan.netmask='255.255.255.0'` fixed it.
-- The first install on the router still had an older build with a five-column state file. The SDK had an old copy of the package directory, so I unpacked a fresh copy, ran `make package/leasewatch/clean`, rebuilt and reinstalled it.
 - The SDK used stale object files after unzipping over an existing package folder. Running the clean target before compiling fixed it.
 
 ## What I learned
